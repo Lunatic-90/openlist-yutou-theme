@@ -1,0 +1,92 @@
+<!-- Base transparency: adogecheems, https://blog.mmoe.work/oplist-beautification/ ; CC BY-NC-SA 4.0 -->
+<style>.hope-ui-light,.hope-ui-dark{--hope-colors-background:transparent;}</style>
+<script type="module">
+(()=>{const wrapHistoryMethod=type=>{const orig=history[type];return function(...args){const rv=orig.apply(this,args);window.dispatchEvent(new CustomEvent(type,{detail:args}));return rv;};};history.pushState=wrapHistoryMethod('pushState');history.replaceState=wrapHistoryMethod('replaceState');})();
+class Beautifier {
+ static ignoredSelectors=['.hope-tooltip','.hope-tooltip__arrow','.hope-checkbox__control','.hope-modal__overlay','.hope-drawer__overlay','.hope-select__option','.monaco-editor, .monaco-editor *','.art-video-player, .art-video-player *','button:not(.hope-menu__trigger)','svg'];
+ static getSelector(mainSelector){return mainSelector+' :not('+Beautifier.ignoredSelectors.join('):not(')+')';}
+ static lightSelector=Beautifier.getSelector('.hope-ui-light');
+ static darkSelector=Beautifier.getSelector('.hope-ui-dark');
+ static lightBgColor='rgba(255, 255, 255, 0.85)';
+ static darkBgColor='rgba(32, 36, 37, 0.8)';
+ static specificPrefix='rgba(132, 133, 141,';
+ constructor(){this.observer=null;}
+ #rewriteStyle(theme){const selector=theme==='light'?Beautifier.lightSelector:Beautifier.darkSelector;const bgColor=theme==='light'?Beautifier.lightBgColor:Beautifier.darkBgColor;document.querySelectorAll(selector).forEach(element=>{const computedStyle=getComputedStyle(element);if(computedStyle.backgroundColor!=='rgba(0, 0, 0, 0)'&&!computedStyle.backgroundColor.startsWith(Beautifier.specificPrefix)){element.style.backgroundColor=bgColor;element.setAttribute('data-beautified','true');}});}
+ #beautify(){if(!location.pathname.startsWith('/@manage')&&!location.pathname.startsWith('/@login')){this.#rewriteStyle('light');this.#rewriteStyle('dark');}}
+ observe(){this.observer=new MutationObserver(this.#beautify.bind(this));this.observer.observe(document.body,{childList:true,subtree:true});this.#beautify();}
+ disconnect(){if(this.observer)this.observer.disconnect();}
+ undo(){this.disconnect();document.body.querySelectorAll('[data-beautified]').forEach(element=>{element.style.backgroundColor='';element.removeAttribute('data-beautified');});}
+}
+const beautifier=new Beautifier();window.beautifier=beautifier;beautifier.observe();
+(()=>{function fixLogin(pathname){if(pathname.startsWith('/@login'))beautifier.undo();else{beautifier.disconnect();beautifier.observe();}}['popstate','pushState','replaceState'].forEach(eventType=>addEventListener(eventType,()=>fixLogin(location.pathname)));})();
+</script>
+<script>(()=>{const type=matchMedia('(max-width:767px)').matches?'pe':'pc';const u='https://api.yppp.net/'+type+'?_='+Date.now();document.documentElement.style.setProperty('--acg-background','url("'+u+'")');})();</script>
+<style id="yutou-appearance-refinement">
+html,body,body *,input,button,textarea,select {font-family:"LXGW WenKai", "KaiTi", cursive !important;}
+code,pre,.monaco-editor,.monaco-editor * {font-family:Consolas,monospace !important;}
+body:has(input[type="password"]) .hope-c-PJLV-ieMfKuk-css {display:none !important;}
+body:has(input[type="password"]) .hope-center > .hope-stack {background:rgba(255,255,255,.66) !important;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.55);box-shadow:0 12px 42px rgba(20,25,45,.18);}
+body.hope-ui-dark:has(input[type="password"]) .hope-center > .hope-stack {background:rgba(25,29,38,.66) !important;border-color:rgba(255,255,255,.15);}
+.hope-input, .hope-textarea, .hope-select__trigger {background-color:rgba(255,255,255,.38) !important;border:1px solid rgba(125,135,155,.25) !important;}
+.hope-ui-dark .hope-input,.hope-ui-dark .hope-textarea,.hope-ui-dark .hope-select__trigger {background-color:rgba(24,28,36,.4) !important;}
+.hope-input:focus,.hope-textarea:focus {background-color:rgba(255,255,255,.65) !important;}
+.hope-ui-dark .hope-input:focus,.hope-ui-dark .hope-textarea:focus {background-color:rgba(24,28,36,.65) !important;}
+</style>
+<style id="yutou-system-theme">
+body.hope-ui-light,body.hope-ui-dark {background-image:var(--acg-background) !important;background-color:#e8ecf3;}
+@media(prefers-color-scheme:dark){
+body.hope-ui-light,body.hope-ui-dark {background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),var(--acg-background) !important;background-color:#181c24;}
+body:has(input[type="password"]) .hope-center > .hope-stack {background:rgba(25,29,38,.72) !important;border-color:rgba(255,255,255,.15);color:#eef0f5;}
+body .hope-input,body .hope-textarea,body .hope-select__trigger {background-color:rgba(24,28,36,.4) !important;color:#eef0f5;}
+body .hope-input::placeholder,body .hope-textarea::placeholder {color:rgba(238,240,245,.65);}
+}
+</style>
+<style id="yutou-readable-panels">
+:root {--yutou-panel:rgba(255,255,255,.85);--yutou-ink:#202530;--yutou-input:rgba(255,255,255,.62);}
+@media(prefers-color-scheme:dark){:root {--yutou-panel:rgba(27,31,39,.8);--yutou-ink:#edf0f6;--yutou-input:rgba(20,24,32,.5);}}
+body [data-beautified="true"] {background-color:var(--yutou-panel) !important;}
+body .obj-box,body .header,body .nav,body .hope-breadcrumb,body:has(input[type="password"]) .hope-center > .hope-stack {background:var(--yutou-panel) !important;color:var(--yutou-ink) !important;border-radius:14px;backdrop-filter:blur(12px);border:1px solid rgba(128,138,155,.18);}
+body .hope-breadcrumb {padding:8px 12px;}
+body [data-beautified="true"]:not([data-beautified="true"] [data-beautified="true"]) {backdrop-filter:blur(12px);border-radius:12px;}
+body .obj-box,body .obj-box p,body .obj-box span,body .obj-box a,body .obj-box td,body .header,body .nav,body .hope-breadcrumb,body:has(input[type="password"]) .hope-center > .hope-stack {color:var(--yutou-ink) !important;}
+body .hope-input,body .hope-textarea,body .hope-select__trigger {background:var(--yutou-input) !important;color:var(--yutou-ink) !important;}
+body .hope-input::placeholder,body .hope-textarea::placeholder {color:var(--yutou-ink) !important;opacity:.65;}
+</style>
+<style id="yutou-pathbar-panel">
+body #root .nav {display:flex !important;align-items:center;flex-wrap:wrap;box-sizing:border-box;width:100%;min-height:44px;padding:10px 16px !important;background:var(--yutou-panel,rgba(255,255,255,.85)) !important;color:var(--yutou-ink,#202530) !important;border:1px solid rgba(128,138,155,.22) !important;border-radius:14px !important;box-shadow:0 4px 18px rgba(18,25,40,.09);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+body #root .nav .nav-item,body #root .nav .nav-link,body #root .nav .nav-separator,body #root .nav ol,body #root .nav li,body #root .nav span {background:transparent !important;color:inherit !important;}
+body #root .nav .nav-link:hover {background:rgba(128,138,155,.15) !important;}
+</style>
+<style id="yutou-header-title">
+body #root .header-left {min-width:0;max-width:calc(100% - 100px);gap:12px;}
+body #root .header-left img {flex-shrink:0;}
+body #root .header-left::after {content:var(--yutou-site-title,"");display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"LXGW WenKai",KaiTi,cursive;font-size:22px;font-weight:600;line-height:1.4;color:var(--yutou-ink,#202530);}
+@media(max-width:600px){body #root .header-left::after {font-size:16px;}body #root .header-left {gap:8px;}}
+</style>
+<script>(()=>{const setTitle=t=>{if(typeof t==='string')document.documentElement.style.setProperty('--yutou-site-title',JSON.stringify(t));};setTitle('OpenList');fetch('/api/public/settings').then(r=>r.json()).then(r=>setTitle(r.data?.site_title)).catch(()=>{});})();</script>
+<style id="yutou-toolbar-dropdown">
+body #root .nav.yutou-nav-tools {display:grid !important;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:0 10px;padding:8px 12px !important;overflow:visible;}
+body #root .yutou-nav-tools > ol {grid-column:1;grid-row:1;min-width:0;max-width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;}
+body #root .yutou-nav-tools .left-toolbar-box {display:contents !important;position:static !important;inset:auto !important;transform:none !important;}
+body #root .yutou-nav-tools .left-toolbar {display:contents !important;position:static !important;transform:none !important;background:none !important;}
+body #root .yutou-nav-tools .toolbar-toggle,body #root .yutou-nav-tools .left-toolbar > :last-child:not(.left-toolbar-in) {display:block !important;grid-row:1;grid-column:2;width:40px !important;height:40px !important;padding:9px !important;border-radius:10px;cursor:pointer;color:var(--yutou-ink) !important;background:rgba(128,138,155,.1) !important;justify-self:end;}
+body #root .yutou-nav-tools .left-toolbar-in {grid-row:2;grid-column:1 / -1;display:flex !important;flex-direction:row !important;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 2px !important;margin-top:8px;border-top:1px solid rgba(128,138,155,.2);background:transparent !important;}
+body #root .yutou-nav-tools .left-toolbar-in > svg {width:40px !important;height:40px !important;padding:9px !important;border-radius:10px;cursor:pointer;color:var(--yutou-ink) !important;flex:0 0 40px;}
+body #root .yutou-nav-tools .left-toolbar-in > svg:hover {background:rgba(128,138,155,.15) !important;}
+@media(max-width:600px){
+body #root .header-left {max-width:calc(100% - 88px);min-width:0;}
+body #root .header-left::after {font-size:16px;}
+body #root .body {padding-left:12px !important;padding-right:12px !important;gap:12px !important;}
+body #root .nav.yutou-nav-tools {padding:6px 10px !important;gap:0 6px;}
+body #root .nav .nav-link {font-size:14px;}
+body #root .yutou-nav-tools .left-toolbar-in {gap:6px;}
+body #root .obj-box {padding:8px !important;border-radius:14px;min-width:0;}
+body #root .obj-box .list-item {min-height:48px;}
+body #root .footer {font-size:13px;padding-bottom:max(16px,env(safe-area-inset-bottom)) !important;}
+}
+</style>
+<script>(()=>{
+localStorage.setItem('more-open','false');let queued=false;
+function place(){queued=false;const nav=document.querySelector('#root .body .nav');const bar=document.querySelector('.left-toolbar-box');if(!nav||!bar)return;nav.classList.add('yutou-nav-tools');if(bar.parentElement!==nav)nav.appendChild(bar);}
+const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(place);}});observer.observe(document.body,{childList:true,subtree:true});place();
+})();</script>
